@@ -7,24 +7,23 @@ import { Api } from './components/base/Api';
 import { ShopApi } from './components/Models/shopApi';
 import { API_URL } from './utils/constants';
 
-const productsModel = new Products();
-const cartModel = new Cart();
-const buyerModel = new Buyer();
-
+const productsServerModel = new Products();
 const baseApi = new Api(API_URL);
-
 const larekApi = new ShopApi(baseApi);
 
 larekApi.getProducts().then((data) => {
-    productsModel.setItems(data.items);
-    console.log("Получили товары с сервера", productsModel.getItems());
+    productsServerModel.setItems(data.items);
+    console.log("Получили товары с сервера", productsServerModel.getItems());
 }).catch((err) => {
     console.log("Ошибка при получении товаров: ", err);
 });
 
-/*
 
 // ТЕСТ - class Products
+
+const productsModel = new Products();
+const cartModel = new Cart();
+const buyerModel = new Buyer();
 
 productsModel.setItems(apiProducts.items); // Установка продуктов в класс-модель
 
@@ -73,5 +72,3 @@ console.log(`Возьмем заполненные данные о покупа�
 buyerModel.clearUserInfo();
 
 console.log(`Очистили данные о покупателе, получим данные снова: `, buyerModel.getUserInfo()); // {payment: '', email: '', phone: '', address: ''}
-
-*/
