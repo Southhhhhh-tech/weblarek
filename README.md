@@ -157,8 +157,6 @@ interface IOrderResult {
 }
 ```
 
----
-
 ## Модели данных
 
 ### Класс `Products`
@@ -167,16 +165,15 @@ interface IOrderResult {
 Конструктор: не принимает параметров.
 
 Поля класса:
-
-`protected _items: IProduct[] = []` — массив товаров каталога.
-`protected _previewItem: IProduct | null = null` — товар, выбранный для отображения в модальном окне.
+- `protected _items: IProduct[] = []` — массив товаров каталога.
+- `protected _previewItem: IProduct | null = null` — товар, выбранный для отображения в модальном окне.
 
 Методы класса:
-`getItems(): IProduct[]` — возвращает массив товаров каталога.
-`setItems(items: IProduct[]): void` — перезаписывает товары на переданный массив товаров.
-`getItemById(id: string): IProduct | undefined` — находит и возвращает товар по его идентификатору (или `undefined`, если товар не найден).
-`setPreview(item: IProduct): void` — перезаписывает товар на переданный товар для модального окна.
-`getPreview(): IProduct | null` — возвращает товар, выбранный для модального окна, или `null`.
+- `getItems(): IProduct[]` — возвращает массив товаров каталога.
+- `setItems(items: IProduct[]): void` — перезаписывает товары на переданный массив товаров.
+- `getItemById(id: string): IProduct | undefined` — находит и возвращает товар по его идентификатору (или `undefined`, если товар не найден).
+- `setPreview(item: IProduct): void` — перезаписывает товар на переданный товар для модального окна.
+- `getPreview(): IProduct | null` — возвращает товар, выбранный для модального окна, или `null`.
 
 ### Класс `Cart`
 Отвечает за хранение и управление товарами, которые находятся в корзине.
@@ -184,16 +181,16 @@ interface IOrderResult {
 Конструктор: не принимает параметров.
 
 Поля класса:
-`protected _items: IProduct[] = []` — массив товаров, находящихся в корзине.
+- `protected _items: IProduct[] = []` — массив товаров, находящихся в корзине.
 
 Методы класса:
-`getItems(): IProduct[]` — возвращает массив товаров в корзине.
-`addItem(item: IProduct): void` — добавляет переданный товар в корзину.
-`removeItem(item: IProduct): void` — удаляет переданный товар из корзины.
-`clearItems(): void` — удаляет все товары из корзины.
-`getTotalCost(): number` — возвращает суммарную стоимость всех товаров в корзине.
-`getCount(): number` — возвращает действующее количество товаров в корзине.
-`hasItemById(id: string): boolean` — проверяет, находится ли товар с указанным идентификатором в корзине.
+- `getItems(): IProduct[]` — возвращает массив товаров в корзине.
+- `addItem(item: IProduct): void` — добавляет переданный товар в корзину.
+- `removeItem(item: IProduct): void` — удаляет переданный товар из корзины.
+- `clearItems(): void` — удаляет все товары из корзины.
+- `getTotalCost(): number` — возвращает суммарную стоимость всех товаров в корзине.
+- `getCount(): number` — возвращает действующее количество товаров в корзине.
+- `hasItemById(id: string): boolean` — проверяет, находится ли товар с указанным идентификатором в корзине.
 
 ### Класс `Buyer`
 Отвечает за хранение, изменение и валидацию данных покупателя при оформлении заказа.
@@ -201,27 +198,26 @@ interface IOrderResult {
 Конструктор: `constructor(user: Partial<IBuyer> = {})` — принимает объект с данными покупателя. Объект необязателен для создания класса.
 
 Поля класса:
-`protected _paymentMethod: TPayment = ""` — способ оплаты.
-`protected _email: string = ""` — электронная почта.
-`protected _phone: string = ""` — контактный телефон.
-`protected _address: string = ""` — адрес доставки.
-Методы класса:
-`setUserInfo(info: Partial<IBuyer>): void` — обновляет одно или несколько полей данных покупателя, сохраняя значения остальных полей.
-`getUserInfo(): IBuyer` — возвращает объект со всеми текущими данными покупателя.
-`clearUserInfo(): void` — очищает все поля покупателя, меняя их на пустые значения.
-`validate(): Record<string, string>` — проверяет заполненность всех полей покупателя и возвращает объект с текстами ошибок для пустых полей (если все поля валидны, возвращает пустой объект).
+- `protected _paymentMethod: TPayment = ""` — способ оплаты.
+- `protected _email: string = ""` — электронная почта.
+- `protected _phone: string = ""` — контактный телефон.
+- `protected _address: string = ""` — адрес доставки.
 
----
+Методы класса:
+- `setUserInfo(info: Partial<IBuyer>): void` — обновляет одно или несколько полей данных покупателя, сохраняя значения остальных полей.
+- `getUserInfo(): IBuyer` — возвращает объект со всеми текущими данными покупателя.
+- `clearUserInfo(): void` — очищает все поля покупателя, меняя их на пустые значения.
+- `validate(): Record<string, string>` — проверяет заполненность всех полей покупателя и возвращает объект с текстами ошибок для пустых полей (если все поля валидны, возвращает пустой объект).
 
 ## Слой коммуникации
 
 ### Класс `ShopApi`
 
-Конструктор: `constructor(api: IApi)` — принимает `class API` (`IApi`).
+Конструктор: `constructor(api: IApi)` — принимает экземпляр класса API (`IApi`).
 
 Поля класса:
-`protected _api: IApi` — API для отправки запросов на сервер.
+- `protected _api: IApi` — API для отправки запросов на сервер.
 
 Методы класса:
-`getProducts(): Promise<IProductsListGet>` — выполняет `GET`-запрос на `/product/` и возвращает объект каталога товаров (`total` и `items`).
-`createOrder(orderData: IOrder): Promise<IOrderResult>` — выполняет `POST`-запрос на `/order/` с данными заказа и возвращает результат оформления заказа (`id` и `total`).
+- `getProducts(): Promise<IProductsListGet>` — выполняет `GET`-запрос на `/product/` и возвращает объект каталога товаров (`total` и `items`).
+- `createOrder(orderData: IOrder): Promise<IOrderResult>` — выполняет `POST`-запрос на `/order/` с данными заказа и возвращает результат оформления заказа (`id` и `total`).
