@@ -1,4 +1,4 @@
-import { IBuyer, TPayment } from "../../types";
+import { IBuyer, TPayment, FormErrors } from "../../types";
 
 export class Buyer {
     protected _paymentMethod: TPayment = "";
@@ -33,22 +33,22 @@ export class Buyer {
         this._address = "";
     }
 
-    validate() {
-        const errors = [];
+    validate(): FormErrors {
+        const errors: FormErrors = {};
         
         if (!this._paymentMethod.trim()) {
-            errors.push(["payment", "Не выбран вид оплаты"]);
+            errors.payment = "Не выбран вид оплаты";
         }
         if (!this._email.trim()) {
-            errors.push(["email", "Необходимо указать адрес электронной почты"]);
+            errors.email = "Необходимо указать адрес электронной почты";
         }
         if (!this._phone.trim()) {
-            errors.push(["phone", "Необходимо указать номер телефона"]);
+            errors.phone = "Необходимо указать номер телефона";
         }
         if (!this._address.trim()) {
-            errors.push(["address", "Необходимо указать адрес доставки"]);
+            errors.address = "Необходимо указать адрес доставки";
         }
 
-        return Object.fromEntries(errors);
+        return errors;
     }
 }

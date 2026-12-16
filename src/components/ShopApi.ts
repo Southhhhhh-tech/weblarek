@@ -1,6 +1,6 @@
-import { IApi } from "../../types";
-import { IProductsListGet } from "../../types";
-import { IOrderResult, IOrder } from "../../types";
+import { IApi } from "../types";
+import { IProductsListGet } from "../types";
+import { IOrderResult, IOrder } from "../types";
 
 export class ShopApi {
     protected _api: IApi;

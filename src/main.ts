@@ -4,7 +4,7 @@ import { Cart } from './components/Models/Cart';
 import { Buyer } from './components/Models/Buyer';
 import { apiProducts } from './utils/data';
 import { Api } from './components/base/Api';
-import { ShopApi } from './components/Models/shopApi';
+import { ShopApi } from './components/ShopApi';
 import { API_URL } from './utils/constants';
 
 const productsServerModel = new Products();

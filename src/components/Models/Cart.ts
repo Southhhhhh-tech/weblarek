@@ -12,9 +12,7 @@ export class Cart {
     }
 
     removeItem(item: IProduct): void {
-        const itemIdx = this._items.findIndex((i) => i.id === item.id);
-        if (itemIdx == -1) return;
-        this._items.splice(itemIdx, 1);
+        this._items = this._items.filter((i) => i.id !== item.id);
     }
 
     clearItems(): void {

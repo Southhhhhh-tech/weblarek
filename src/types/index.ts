@@ -7,6 +7,8 @@ export interface IApi {
 
 export type TPayment = 'card' | 'cash' | '';
 
+export type FormErrors = Partial<Record<keyof IBuyer, string>>;
+
 export interface IProduct {
   id: string;
   description: string;
@@ -37,3 +39,4 @@ export interface IOrderResult {
     id: string;
     total: number;
 }
+
